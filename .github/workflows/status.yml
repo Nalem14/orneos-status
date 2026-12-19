@@ -50,8 +50,26 @@ jobs:
           fi
           git -c user.name=orneos-status -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit --allow-empty -m "Refresh the status page"
           git push origin HEAD:main
+      # Start from empty only when the data branch really does not exist. A clone that fails (GitHub timed out
+      # for 5 minutes on 18 Dec) must stop the run: starting from nothing and saving wiped the 90-day history.
       - name: Previous data
-        run: git clone -q --depth 1 --branch data "https://github.com/${GITHUB_REPOSITORY}.git" data || mkdir -p data
+        timeout-minutes: 4
+        run: |
+          url="https://github.com/${GITHUB_REPOSITORY}.git"
+          for i in 1 2 3; do
+            rm -rf data
+            git -c http.lowSpeedLimit=1000 -c http.lowSpeedTime=30 clone -q --depth 1 --branch data "$url" data && exit 0
+            rc=0; git -c http.lowSpeedLimit=1000 -c http.lowSpeedTime=30 ls-remote --exit-code --heads "$url" data >/dev/null 2>&1 || rc=$?
+            if [ "$rc" -eq 2 ]; then
+              echo "no data branch yet, starting empty"
+              mkdir -p data
+              exit 0
+            fi
+            echo "data clone failed ($i), retrying"
+            sleep 10
+          done
+          echo "::error::could not read the data branch, nothing saved"
+          exit 1
       - name: Checks
         env:
           GITHUB_TOKEN: ${{ github.token }}

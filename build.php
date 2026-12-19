@@ -15,6 +15,7 @@ $out = rtrim($argv[2] ?? 'site', '/');
 
 App\Core\Language::$strings = read_json(__DIR__ . '/src/translations.json');
 $links = read_json(__DIR__ . '/src/links.json');
+App\Services\SupportDesk::$address = (string) ($links['support'] ?? App\Services\SupportDesk::$address);
 $status = read_json("$dir/status.json");
 $history = read_json("$dir/history.json");
 $feed = read_json("$dir/feed.json");

@@ -132,5 +132,5 @@ $history = array_slice($history, 0, 30);
         <?php endforeach; ?></div><?php endif; ?>
     </section>
 
-    <footer class="status-page-foot"><p><?= translate('status_footer', ['link' => '<a href="mailto:contact@orneos.eu">contact@orneos.eu</a>']) ?></p><span><?= translate('status_monitor_note') ?></span></footer>
+    <footer class="status-page-foot"><p><?= translate('status_footer', ['link' => '<a href="mailto:' . htmlspecialchars(\App\Services\SupportDesk::address()) . '">' . htmlspecialchars(\App\Services\SupportDesk::address()) . '</a>']) ?></p><span><?= translate('status_monitor_note') ?></span></footer>
 </div>

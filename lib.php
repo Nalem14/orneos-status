@@ -29,6 +29,19 @@ namespace App\Core {
     }
 }
 
+// The support address of the footer, written by tools/status-publish.sh into src/links.json
+namespace App\Services {
+    final class SupportDesk
+    {
+        public static string $address = 'help@orneos.eu';
+
+        public static function address(): string
+        {
+            return self::$address;
+        }
+    }
+}
+
 namespace {
     const LOCALES = ['fr', 'en', 'de'];
     const SITE = 'https://orneos.eu';
