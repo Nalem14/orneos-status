@@ -1,0 +1,1 @@
+{"checked_at":"2026-12-19T16:43:45+00:00","checks":{"site":{"ok":true,"detail":"HTTP 200 (1448 ms)"},"cloud":{"ok":true,"detail":"HTTP 200 (890 ms)"},"mail_smtps":{"ok":true,"detail":"port 465 open"},"mail_imaps":{"ok":true,"detail":"port 993 open"}}}
