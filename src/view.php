@@ -95,6 +95,7 @@ $history = array_slice($history, 0, 30);
 
     <section class="status-section status-components">
         <div class="status-section-head"><div><span class="status-kicker"><?= translate('status_components') ?></span><h2><?= translate('status_services_title') ?></h2></div><div class="status-legend-inline"><span data-level="up"><?= translate('status_state_up') ?></span><span data-level="degraded"><?= translate('status_legend_degraded') ?></span><span data-level="down"><?= translate('status_legend_down') ?></span></div></div>
+        <p class="status-target"><?= translate('status_target') ?></p>
         <div class="component-list">
         <?php foreach ($services as $key => $service): $state = $componentState($key, $service); ?>
             <article class="component-row" data-state="<?= $state ?>">

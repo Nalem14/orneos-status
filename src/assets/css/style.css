@@ -1778,6 +1778,7 @@ table.plain th, .data-table th { color: var(--muted); font-size: var(--fs-small)
 .status-section-head > div:first-child { display: grid; gap: 5px; }
 .status-kicker { color: var(--action); }
 .status-section-head h2 { margin: 0; font-size: 1.35rem; letter-spacing: -.025em; }
+.status-target { margin: 10px 0 0; color: var(--muted); font-size: 13px; max-width: 72ch; }
 .status-legend-inline { display: flex; flex-wrap: wrap; gap: 12px; color: var(--muted); font-size: 12px; }
 .status-legend-inline span { display: inline-flex; align-items: center; gap: 5px; }
 .status-legend-inline span::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--line); }
