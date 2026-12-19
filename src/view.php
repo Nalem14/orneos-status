@@ -39,10 +39,13 @@ foreach ($notices as $notice) {
     if (($notice['state'] ?? '') === 'active' || ($notice['state'] ?? '') === 'scheduled') continue;
     $history[] = ['source' => 'manual', 'at' => (string) ($notice['started_at'] ?? ''), 'end' => $notice['resolved_at'] ?? null, 'kind' => $notice['kind'] ?? 'incident', 'notice' => $notice];
 }
+// Measured events go in the history only from 15 minutes on: a single missed check (5 min), most often a short update
+// of the cloud, made the list unreadable (19/12). They stay in the 90-day bars; written notices always show.
 foreach ($monitorEvents as $event) {
     if (empty($event['resolved_at'])) continue;
     $eventStart = strtotime((string) ($event['at'] ?? ''));
     $eventEnd = strtotime((string) ($event['resolved_at'] ?? $event['last_at'] ?? ''));
+    if ($eventStart === false || $eventEnd === false || $eventEnd - $eventStart < 900) continue;
     $covered = false;
     foreach ($notices as $notice) {
         if (($notice['state'] ?? '') === 'active' || !in_array((string) ($event['service'] ?? ''), (array) ($notice['services'] ?? []), true)) continue;
