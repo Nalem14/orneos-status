@@ -133,7 +133,9 @@ foreach (SERVICES as $service => $names) {
             $events[] = ['at' => $at, 'last_at' => $at, 'check' => $name, 'kind' => $kind, 'samples' => 1];
         }
     }
-    $history[$day][$service] = [$cell[0] + 1, $cell[1] + ($up ? 0 : 1), array_slice($events, -200)];
+    // A maintenance (cloud update) is shown in the history, never counted against the availability
+    $outage = array_filter($failed, static fn (string $n): bool => !($n === 'cloud' && str_contains($checks[$n]['detail'], 'maintenance mode')));
+    $history[$day][$service] = [$cell[0] + 1, $cell[1] + ($outage === [] ? 0 : 1), array_slice($events, -200)];
 }
 ksort($history);
 write_json("$dir/history.json", array_slice($history, -90, null, true));
